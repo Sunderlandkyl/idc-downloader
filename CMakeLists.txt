@@ -14,10 +14,11 @@ include(FetchContent)
 if(NOT DEFINED slicersources_SOURCE_DIR)
   # Download Slicer sources and set variables slicersources_SOURCE_DIR and slicersources_BINARY_DIR
   FetchContent_Populate(slicersources
-    # Testing the reusable build workflow of Slicer: a revision of the branch
-    # that adds it, whose superbuild can be built in stages.
+    # Testing the build workflows of SlicerCI: the revision of the branch the
+    # SlicerCI nightly builds, whose superbuild can be built in stages and
+    # whose macOS bundle check handles the Qt 6 of Apple silicon.
     GIT_REPOSITORY ${EP_GIT_PROTOCOL}://github.com/Sunderlandkyl/Slicer
-    GIT_TAG        381305648670fdf0c04364bdf8e68632e2021a70
+    GIT_TAG        ceb81a2a1db9555ba1e4883d5d513d24a395ae67
     GIT_PROGRESS   1
     )
 else()

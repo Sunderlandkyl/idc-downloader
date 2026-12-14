@@ -1,8 +1,8 @@
 name: Build installers
 
-# Builds the IDC Downloader installers on Linux, macOS and Windows with the
-# reusable workflow of the repository of Slicer's CI (SlicerCI), the same one
-# that builds Slicer's nightly.
+# Builds the IDC Downloader installers on Linux, macOS (Intel and Apple
+# silicon) and Windows with the reusable workflow of the repository of
+# Slicer's CI (SlicerCI), the same one that builds Slicer's nightly.
 #
 # The prerequisites (VTK, ITK, CTK, Python, ...) of this application are built
 # the first time, and whenever CMakeLists.txt changes, then kept on the
@@ -19,8 +19,8 @@ on:
   workflow_dispatch:
     inputs:
       platforms:
-        description: "Platforms to build (comma separated: linux,macos,windows)"
-        default: "linux,macos,windows"
+        description: "Platforms to build (comma separated: linux,macos,macos-arm64,windows)"
+        default: "linux,macos,macos-arm64,windows"
       rebuild-prerequisites:
         description: "Force a rebuild of the prerequisites"
         type: boolean
@@ -48,6 +48,9 @@ jobs:
       attestations: write
     with:
       name: IDCDownloader
+      # Apple silicon builds with Qt 6 (macos-arm64-qt-version), the others
+      # with Qt 5.
+      platforms: "linux,macos,macos-arm64,windows"
       ci-repository: Sunderlandkyl/SlicerCI
       ci-ref: main
       # The application builds no tests of its own.
