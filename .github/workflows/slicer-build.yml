@@ -35,10 +35,9 @@ permissions:
 
 jobs:
   build:
-    name: Build
     # The repository named here and ci-repository below are the same one, and
     # ci-ref is the ref of this line.
-    uses: Sunderlandkyl/SlicerCI/.github/workflows/build-application.yml@main
+    uses: Sunderlandkyl/SlicerCI/.github/workflows/app-build.yml@main
     # What the jobs of that workflow ask for, which a caller has to grant: the
     # prerequisites are stored on a release of this repository, and the jobs
     # that publish and attest packages (nothing asks them to here) need the
@@ -49,11 +48,7 @@ jobs:
       attestations: write
     with:
       name: IDCDownloader
-      platforms: ${{ inputs.platforms || 'linux,macos,windows' }}
       ci-repository: Sunderlandkyl/SlicerCI
       ci-ref: main
-      rebuild-prerequisites: ${{ inputs.rebuild-prerequisites || false }}
-      # The application builds no tests of its own, and Slicer's are not
-      # meant to pass with the modules it leaves out.
-      run-tests: false
+      # The application builds no tests of its own.
       extra-cmake-options: "-DBUILD_TESTING:BOOL=OFF"
