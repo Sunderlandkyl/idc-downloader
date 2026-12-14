@@ -7,24 +7,24 @@ name: Build installers
 # The prerequisites (VTK, ITK, CTK, Python, ...) of this application are built
 # the first time, and whenever CMakeLists.txt changes, then kept on the
 # "prerequisites" release of this repository and reused by every other run.
+# Each platform publishes its installer to the "nightly" release of this
+# repository as soon as it is built.
 #
 # Testing branch: the workflow comes from a fork of SlicerCI, and the Slicer
 # revision pinned in CMakeLists.txt from a fork of Slicer, whose superbuild can
 # build the prerequisites in stages.
 
 on:
+  # app-build.yml decides which pushes are built (push-branches below).
   push:
-    branches:
-      - "ci/**"
+  pull_request:
   workflow_dispatch:
     inputs:
       platforms:
-        description: "Platforms to build (comma separated: linux,macos,macos-arm64,windows)"
-        default: "linux,macos,macos-arm64,windows"
+        description: "Platforms to build (default: linux,macos,macos-arm64,windows)"
       rebuild-prerequisites:
         description: "Force a rebuild of the prerequisites"
         type: boolean
-        default: false
 
 concurrency:
   group: build-${{ github.workflow }}-${{ github.ref }}
@@ -39,9 +39,8 @@ jobs:
     # ci-ref is the ref of this line.
     uses: Sunderlandkyl/SlicerCI/.github/workflows/app-build.yml@main
     # What the jobs of that workflow ask for, which a caller has to grant: the
-    # prerequisites are stored on a release of this repository, and the jobs
-    # that publish and attest packages (nothing asks them to here) need the
-    # other two.
+    # prerequisites and the installers are stored on releases of this
+    # repository, and the installers attested.
     permissions:
       contents: write
       id-token: write
@@ -53,5 +52,8 @@ jobs:
       platforms: "linux,macos,macos-arm64,windows"
       ci-repository: Sunderlandkyl/SlicerCI
       ci-ref: main
+      # The testing branch, rather than the default branch of the repository.
+      push-branches: ci/slicer-actions-test
+      publish: true
       # The application builds no tests of its own.
       extra-cmake-options: "-DBUILD_TESTING:BOOL=OFF"
