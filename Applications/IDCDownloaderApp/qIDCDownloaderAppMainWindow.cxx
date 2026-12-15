@@ -20,7 +20,6 @@
 #include "qIDCDownloaderAppMainWindow_p.h"
 
 // Qt includes
-#include <QDesktopWidget>
 #include <QLabel>
 
 // Slicer includes
